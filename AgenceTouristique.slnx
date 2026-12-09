@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AgenceTouristique.Maui/AgenceTouristique.Maui.csproj" />
+  <Project Path="AgenceTouristique.Modeles/AgenceTouristique.Modeles.csproj" />
+  <Project Path="AgenceTouristique.Tests/AgenceTouristique.Tests.csproj" />
+  <Project Path="AgenceTouristique.ViewModeles/AgenceTouristique.ViewModeles.csproj" />
+</Solution>

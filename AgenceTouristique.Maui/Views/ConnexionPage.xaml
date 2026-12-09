@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgenceTouristique.ViewModeles;assembly=AgenceTouristique.ViewModeles"
+             x:Class="AgenceTouristique.Maui.Views.ConnexionPage"
+             x:DataType="vm:ConnexionViewModel"
+             Title="{Binding Titre}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="450" VerticalOptions="Center">
+
+            <Label Text="Agence Touristique Montréal"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Connectez-vous pour consulter et réserver vos voyages"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Courriel" FontAttributes="Bold" />
+                    <Entry Placeholder="ex: sophie.lavoie@example.com"
+                           Keyboard="Email"
+                           Text="{Binding Courriel}"
+                           IsEnabled="{Binding IsNotBusy}" />
+
+                    <Label Text="Mot de passe" FontAttributes="Bold" />
+                    <Entry Placeholder="Votre mot de passe"
+                           IsPassword="True"
+                           Text="{Binding MotDePasse}"
+                           IsEnabled="{Binding IsNotBusy}" />
+
+                    <Label Text="{Binding MessageErreur}"
+                           TextColor="Red"
+                           IsVisible="{Binding PossedeErreur}" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       HorizontalOptions="Center" />
+
+                    <Button Text="Se connecter"
+                            Command="{Binding SeConnecterCommand}"
+                            IsEnabled="{Binding IsNotBusy}" />
+
+                    <Button Text="Créer un compte client"
+                            Command="{Binding AllerInscriptionCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource Primary}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Compte démo : sophie.lavoie@example.com / sophie123!"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
