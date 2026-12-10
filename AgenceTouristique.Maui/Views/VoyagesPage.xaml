@@ -1,16 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgenceTouristique.ViewModeles;assembly=AgenceTouristique.ViewModeles"
+             xmlns:models="clr-namespace:AgenceTouristique.Modeles.Modeles;assembly=AgenceTouristique.Modeles"
              x:Class="AgenceTouristique.Maui.Views.VoyagesPage"
-             Title="Voyages disponibles">
+             x:DataType="vm:VoyagesViewModel"
+             Title="{Binding Titre}">
 
-    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center" HorizontalOptions="Center">
-        <Label Text="Connexion réussie !"
-               FontSize="24"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
-        <Label Text="Test"
-               HorizontalTextAlignment="Center"
-               TextColor="Gray" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <Label Text="{Binding NomUtilisateur, StringFormat='Bonjour, {0}'}"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="Mes réservations" Command="{Binding MesReservationsCommand}" />
+            <Button Grid.Column="2" Text="Déconnexion" Command="{Binding DeconnexionCommand}" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,200" ColumnSpacing="8">
+            <SearchBar Placeholder="Rechercher une destination" Text="{Binding Recherche}" />
+            <Picker Grid.Column="1"
+                    Title="Type"
+                    ItemsSource="{Binding Types}"
+                    SelectedItem="{Binding TypeSelectionne}" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <CollectionView ItemsSource="{Binding Voyages}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Voyage">
+                        <Border Padding="12" Margin="0,0,0,12" StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
+                                <Image Source="{Binding Image}" Aspect="AspectFill" HeightRequest="110" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="{Binding Destination}" FontSize="18" FontAttributes="Bold" />
+                                    <Label Text="{Binding Type}" TextColor="Gray" />
+                                    <Label Text="{Binding Resume}" />
+                                    <Label Text="{Binding DureeJours, StringFormat='{0} jour(s)'}" />
+                                    <Label Text="{Binding PrixParPersonne, StringFormat='{0:C} par personne'}" FontAttributes="Bold" />
+                                    <Button Text="Voir et réserver"
+                                            HorizontalOptions="Start"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:VoyagesViewModel}}, Path=VoirVoyageCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Label Text="{Binding MessageErreur}" TextColor="Red" IsVisible="{Binding PossedeErreur}" VerticalOptions="Start" />
+        </Grid>
+    </Grid>
 </ContentPage>

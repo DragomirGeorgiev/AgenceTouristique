@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgenceTouristique.ViewModeles;assembly=AgenceTouristique.ViewModeles"
+             xmlns:models="clr-namespace:AgenceTouristique.Modeles.Modeles;assembly=AgenceTouristique.Modeles"
+             x:Class="AgenceTouristique.Maui.Views.MesReservationsPage"
+             x:DataType="vm:MesReservationsViewModel"
+             Title="{Binding Titre}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <Label Text="{Binding MessageErreur}" TextColor="Red" IsVisible="{Binding PossedeErreur}" />
+
+        <Grid Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Reservations}">
+                <CollectionView.EmptyView>
+                    <Label Text="Aucune réservation pour le moment." HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Reservation">
+                        <Border Padding="12" Margin="0,0,0,12" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding DestinationVoyage}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding DateDepart, StringFormat='Départ : {0:yyyy-MM-dd}'}" />
+                                <Label Text="{Binding NombrePlaces, StringFormat='Places : {0}'}" />
+                                <Label Text="{Binding MontantTotal, StringFormat='Total : {0:C}'}" />
+                                <Label Text="{Binding Statut, StringFormat='Statut : {0}'}" FontAttributes="Bold" />
+                                <Button Text="Annuler la réservation"
+                                        HorizontalOptions="Start"
+                                        IsVisible="{Binding EstAnnulable}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MesReservationsViewModel}}, Path=AnnulerReservationCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center" />
+        </Grid>
+
+        <Button Grid.Row="2" Text="Retour aux voyages" Command="{Binding RetourCommand}" />
+    </Grid>
+</ContentPage>
