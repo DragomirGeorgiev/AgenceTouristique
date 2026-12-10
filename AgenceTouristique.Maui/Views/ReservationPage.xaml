@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgenceTouristique.ViewModeles;assembly=AgenceTouristique.ViewModeles"
+             xmlns:models="clr-namespace:AgenceTouristique.Modeles.Modeles;assembly=AgenceTouristique.Modeles"
+             x:Class="AgenceTouristique.Maui.Views.ReservationPage"
+             x:DataType="vm:ReservationViewModel"
+             Title="{Binding Titre}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" MaximumWidthRequest="600">
+
+            <Image Source="{Binding Voyage.Image}" Aspect="AspectFill" HeightRequest="200" />
+
+            <Label Text="{Binding Voyage.Destination}" FontSize="24" FontAttributes="Bold" />
+            <Label Text="{Binding Voyage.Type}" TextColor="Gray" />
+            <Label Text="{Binding Voyage.Description}" />
+            <Label Text="{Binding Voyage.Activites}" />
+            <Label Text="{Binding Voyage.DureeJours, StringFormat='Durée : {0} jour(s)'}" />
+            <Label Text="{Binding Voyage.PrixParPersonne, StringFormat='Prix par personne : {0:C}'}" FontAttributes="Bold" />
+
+            <Label Text="Date de départ" FontAttributes="Bold" />
+            <Picker Title="Choisir un départ"
+                    ItemsSource="{Binding DepartsDisponibles}"
+                    ItemDisplayBinding="{Binding AffichagePicker, x:DataType=models:DepartVoyage}"
+                    SelectedItem="{Binding DepartSelectionne}"
+                    IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="Nombre de places" FontAttributes="Bold" />
+            <Entry Keyboard="Numeric"
+                   Text="{Binding NombrePlacesTexte}"
+                   IsEnabled="{Binding IsNotBusy}" />
+
+            <Label Text="{Binding MontantTotal, StringFormat='Total : {0:C}'}" FontSize="18" FontAttributes="Bold" />
+
+            <Label Text="{Binding MessageErreur}" TextColor="Red" IsVisible="{Binding PossedeErreur}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" />
+
+            <Button Text="Réserver" Command="{Binding ReserverCommand}" IsEnabled="{Binding IsNotBusy}" />
+            <Button Text="Retour"
+                    Command="{Binding AnnulerCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    BackgroundColor="Gray" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
